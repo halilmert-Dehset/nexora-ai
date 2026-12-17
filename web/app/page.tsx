@@ -25,8 +25,10 @@ import {
   ArrowRight,
   Shield,
   Layers,
-  ChevronRight
+  ChevronRight,
+  BookOpen
 } from 'lucide-react';
+import { ALL_GUIDES } from '@/lib/guides';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'wordcounter' | 'caseconverter' | 'qrcode' | 'password' | 'prompt' | 'crypto' | 'youtube' | 'summary'>('wordcounter');
@@ -127,14 +129,26 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <div className="hidden md:flex items-center gap-2 text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-full">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               8 Free Core Tools Active
             </div>
+            <Link
+              href="/guides"
+              className="text-xs font-semibold text-slate-300 hover:text-cyan-400 transition-colors"
+            >
+              Guides
+            </Link>
+            <Link
+              href="/about"
+              className="text-xs font-semibold text-slate-300 hover:text-cyan-400 transition-colors"
+            >
+              About
+            </Link>
             <Link 
               href="#tools" 
-              className="text-xs font-semibold px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white transition-all"
+              className="text-xs font-semibold px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white transition-all"
             >
               Directory
             </Link>
@@ -243,22 +257,47 @@ export default function Home() {
           )}
         </div>
 
-        {/* Curated High-Converting Sponsor / Affiliate Card */}
-        <div className="mt-10 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900/90 to-blue-950/40 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400 mb-1 block">Recommended Writing Assistant</span>
-            <h4 className="text-white font-bold text-base">Write 10x Faster with AI Productivity Tools</h4>
-            <p className="text-xs text-slate-400 max-w-lg mt-1">Supercharge your essays, email campaigns, and code comments with seamless automated grammar and style suggestions.</p>
+        {/* Editorial Guides & Playbooks Showcase */}
+        <section className="mt-10 p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-400 mb-1">
+                <BookOpen className="w-3.5 h-3.5" /> Editorial Library
+              </span>
+              <h2 className="text-white font-bold text-lg">Technical Guides & Practical Playbooks</h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Researched documentation on SEO snippets, academic style manuals, password entropy, and print standards.
+              </p>
+            </div>
+            <Link
+              href="/guides"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-semibold shrink-0 border border-slate-700 transition-colors w-fit"
+            >
+              <span>All {ALL_GUIDES.length} Guides</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
-          <a
-            href="https://grammarly.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-slate-200 text-xs font-bold shrink-0 flex items-center gap-1.5 transition-all shadow-md"
-          >
-            Learn More <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {ALL_GUIDES.slice(0, 4).map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/40 transition-all group"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wider text-teal-400 block mb-1">
+                  {guide.category} • {guide.readTimeMinutes} min read
+                </span>
+                <h3 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug mb-1">
+                  {guide.title}
+                </h3>
+                <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  {guide.excerpt}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
 
       {/* Footer & Comprehensive Site Directory Links */}
@@ -301,6 +340,8 @@ export default function Home() {
             <div>
               <span className="font-bold text-slate-300 block mb-2">Platform & Legal</span>
               <ul className="space-y-1.5 text-slate-400">
+                <li><Link href="/guides" className="hover:text-cyan-400 transition-colors">Technical Guides</Link></li>
+                <li><Link href="/about" className="hover:text-cyan-400 transition-colors">About NEXORA AI</Link></li>
                 <li><Link href="/privacy" className="hover:text-cyan-400 transition-colors">Privacy Policy</Link></li>
                 <li><Link href="/terms" className="hover:text-cyan-400 transition-colors">Terms of Service</Link></li>
                 <li><Link href="/contact" className="hover:text-cyan-400 transition-colors">Contact Support</Link></li>

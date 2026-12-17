@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { ALL_PSEO_PAGES } from '@/lib/pseo/wave1Data';
+import { ALL_GUIDES } from '@/lib/guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://nexora-ai-eosin-three.vercel.app';
@@ -31,6 +32,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  // Editorial Guides & Playbooks
+  const guidesSitemap = ALL_GUIDES.map((guide) => ({
+    url: `${baseUrl}/guides/${guide.slug}`,
+    lastModified: new Date(guide.updatedDate),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
   return [
     {
       url: baseUrl,
@@ -40,6 +49,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...toolsSitemap,
     ...pseoSitemap,
+    {
+      url: `${baseUrl}/guides`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    ...guidesSitemap,
+    {
+      url: `${baseUrl}/about`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
     {
       url: `${baseUrl}/privacy`,
       lastModified: new Date(),
